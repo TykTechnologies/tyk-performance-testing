@@ -108,7 +108,7 @@ tyk_license          = ""
 tyk_deployment_type  = "Deployment"
 tyk_service_type     = "ClusterIP"
 tyk_go_gc            = 1600
-tyk_go_max_procs     = 8
+tyk_go_max_procs     = 0
 tyk_profiler_enabled = false
 
 kong_enabled         = false

@@ -19,13 +19,27 @@ locals {
   # directly when use_config_maps_for_apis=true bypasses the Dashboard.
   gateway-secret = "topsecretpassword"
   
+  # GOMAXPROCS: an explicit go_max_procs wins. Otherwise it follows the CPU
+  # limit (rounded up), so the Go scheduler never runs more threads than the
+  # CFS quota allows: with GOMAXPROCS above the limit the threads use up the
+  # quota early in each 100ms period and the whole process then stalls until
+  # the next one, which shows up as a p95/p99 latency tail. No limit and no
+  # explicit value leave GOMAXPROCS unset.
+  cpu_limit = trimspace(var.resources.limits.cpu)
+  cpu_limit_cores = local.cpu_limit == "" || local.cpu_limit == "0" ? 0 : (
+    can(regex("m$", local.cpu_limit))
+    ? ceil(tonumber(trimsuffix(local.cpu_limit, "m")) / 1000)
+    : ceil(tonumber(local.cpu_limit))
+  )
+  go_max_procs = tonumber(var.go_max_procs) > 0 ? tonumber(var.go_max_procs) : local.cpu_limit_cores
+
   # Ensure LoadBalancer type when using Local traffic policy
   actual_service_type = var.external_traffic_policy == "Local" ? "LoadBalancer" : var.service_type
 
   # Build all Gateway extra envs as a single list to avoid sparse indices
   tyk_gateway_extra_envs_base = [
     { name = "GOGC", value = tostring(var.go_gc) },
-    { name = "GOMAXPROCS", value = tostring(var.go_max_procs) },
+    { name = "GOMAXPROCS", value = local.go_max_procs > 0 ? tostring(local.go_max_procs) : "" },
     { name = "GOMEMLIMIT", value = var.resources.limits.memory != "0" ? "${var.resources.limits.memory}B" : "" },
     { name = "TYK_GW_MAXIDLECONNSPERHOST", value = "1000" },
     { name = "TYK_GW_MAXCONNSPERHOST", value = "10000" },
