@@ -28,7 +28,6 @@ tyk_version          = "v5.7"
 tyk_deployment_type  = "Deployment"
 tyk_service_type     = "ClusterIP"
 tyk_go_gc            = 1600
-tyk_go_max_procs     = 8
 tyk_profiler_enabled = false
 
 kong_enabled         = true
