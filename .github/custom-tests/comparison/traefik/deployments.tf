@@ -18,9 +18,9 @@ hpa_max_replica_count       = 10
 replica_count               = 4
 hpa_avg_cpu_util_percentage = 80
 external_traffic_policy     = "Local"
-resources_requests_cpu      = "750m"
+resources_requests_cpu      = "1000m"
 resources_requests_memory   = "2048Mi"
-resources_limits_cpu        = "750m"
+resources_limits_cpu        = "1000m"
 resources_limits_memory     = "2048Mi"
 
 tyk_enabled          = true
