@@ -6064,7 +6064,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk\", namespace=\"tyk\"}[5m])) by (node) ",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk\", namespace=\"tyk\"}[5m])) by (node) ",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -6080,7 +6080,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong\", namespace=\"kong\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong\", namespace=\"kong\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6093,7 +6093,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee\", namespace=\"gravitee\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee\", namespace=\"gravitee\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6106,7 +6106,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik\", namespace=\"traefik\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik\", namespace=\"traefik\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6301,7 +6301,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk\", namespace=\"tyk\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk\", namespace=\"tyk\"}) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -6317,7 +6317,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong\", namespace=\"kong\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong\", namespace=\"kong\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6330,7 +6330,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee\", namespace=\"gravitee\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee\", namespace=\"gravitee\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6343,7 +6343,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik\", namespace=\"traefik\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik\", namespace=\"traefik\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -6504,7 +6504,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk\",namespace=\"tyk\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk\",namespace=\"tyk\"}[5m])) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -6520,7 +6520,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong\",namespace=\"kong\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong\",namespace=\"kong\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -6533,7 +6533,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee\",namespace=\"gravitee\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee\",namespace=\"gravitee\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -6546,7 +6546,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik\",namespace=\"traefik\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik\",namespace=\"traefik\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -6706,7 +6706,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk\", namespace=\"tyk\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk\", namespace=\"tyk\"}) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -6722,7 +6722,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong\", namespace=\"kong\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong\", namespace=\"kong\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -6735,7 +6735,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee\", namespace=\"gravitee\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee\", namespace=\"gravitee\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -6748,7 +6748,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik\", namespace=\"traefik\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik\", namespace=\"traefik\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -7606,7 +7606,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-resources\",namespace=\"tyk\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-resources\",namespace=\"tyk\"}[5m])) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -7622,7 +7622,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-resources\",namespace=\"kong\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-resources\",namespace=\"kong\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -7635,7 +7635,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-resources\",namespace=\"gravitee\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-resources\",namespace=\"gravitee\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -7648,7 +7648,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-resources\",namespace=\"traefik\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-resources\",namespace=\"traefik\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -7843,7 +7843,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-resources\", namespace=\"tyk\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-resources\", namespace=\"tyk\"}) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -7859,7 +7859,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-resources\", namespace=\"kong\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-resources\", namespace=\"kong\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -7872,7 +7872,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-resources\", namespace=\"gravitee\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-resources\", namespace=\"gravitee\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -7885,7 +7885,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-resources\", namespace=\"traefik\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-resources\", namespace=\"traefik\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8046,7 +8046,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-resources\",namespace=\"tyk\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-resources\",namespace=\"tyk\"}[5m])) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -8062,7 +8062,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-resources\",namespace=\"kong\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-resources\",namespace=\"kong\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8075,7 +8075,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-resources\",namespace=\"gravitee\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-resources\",namespace=\"gravitee\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8088,7 +8088,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-resources\",namespace=\"traefik\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-resources\",namespace=\"traefik\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8248,7 +8248,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-resources\", namespace=\"tyk\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-resources\", namespace=\"tyk\"}) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -8264,7 +8264,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-resources\", namespace=\"kong\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-resources\", namespace=\"kong\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8277,7 +8277,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-resources\", namespace=\"gravitee\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-resources\", namespace=\"gravitee\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8290,7 +8290,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-resources\", namespace=\"traefik\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-resources\", namespace=\"traefik\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8499,7 +8499,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-upstream\",namespace=\"tyk-upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-upstream\",namespace=\"tyk-upstream\"}[5m])) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -8515,7 +8515,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-upstream\",namespace=\"kong-upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-upstream\",namespace=\"kong-upstream\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8528,7 +8528,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-upstream\",namespace=\"gravitee-upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-upstream\",namespace=\"gravitee-upstream\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8541,7 +8541,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-upstream\",namespace=\"traefik-upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-upstream\",namespace=\"traefik-upstream\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8554,7 +8554,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"upstream\",namespace=\"upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"upstream\",namespace=\"upstream\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8749,7 +8749,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-upstream\", namespace=\"tyk-upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-upstream\", namespace=\"tyk-upstream\"}) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -8765,7 +8765,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-upstream\", namespace=\"kong-upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-upstream\", namespace=\"kong-upstream\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8778,7 +8778,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-upstream\", namespace=\"gravitee-upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-upstream\", namespace=\"gravitee-upstream\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8791,7 +8791,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-upstream\", namespace=\"traefik-upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-upstream\", namespace=\"traefik-upstream\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8804,7 +8804,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"upstream\", namespace=\"upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"upstream\", namespace=\"upstream\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -8904,7 +8904,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-upstream\",namespace=\"tyk-upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-upstream\",namespace=\"tyk-upstream\"}[5m])) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "hide": false,
@@ -8921,7 +8921,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-upstream\",namespace=\"kong-upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-upstream\",namespace=\"kong-upstream\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8934,7 +8934,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-upstream\",namespace=\"gravitee-upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-upstream\",namespace=\"gravitee-upstream\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8947,7 +8947,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-upstream\",namespace=\"traefik-upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-upstream\",namespace=\"traefik-upstream\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -8960,7 +8960,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"upstream\",namespace=\"upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"upstream\",namespace=\"upstream\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9059,7 +9059,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-upstream\", namespace=\"tyk-upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-upstream\", namespace=\"tyk-upstream\"}) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -9075,7 +9075,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-upstream\", namespace=\"kong-upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-upstream\", namespace=\"kong-upstream\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9088,7 +9088,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-upstream\", namespace=\"gravitee-upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-upstream\", namespace=\"gravitee-upstream\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9101,7 +9101,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-upstream\", namespace=\"traefik-upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-upstream\", namespace=\"traefik-upstream\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9114,7 +9114,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"upstream\", namespace=\"upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"upstream\", namespace=\"upstream\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9323,7 +9323,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-tests\",namespace=\"tyk\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-tests\",namespace=\"tyk\"}[5m])) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -9339,7 +9339,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-tests\",namespace=\"kong\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-tests\",namespace=\"kong\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9352,7 +9352,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-tests\",namespace=\"gravitee\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-tests\",namespace=\"gravitee\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9365,7 +9365,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-tests\",namespace=\"traefik\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-tests\",namespace=\"traefik\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9378,7 +9378,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"upstream-tests\",namespace=\"upstream\"}[5m])) by (node)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"upstream-tests\",namespace=\"upstream\"}[5m])) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9573,7 +9573,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-tests\", namespace=\"tyk\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-tests\", namespace=\"tyk\"}) by (node)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -9589,7 +9589,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-tests\", namespace=\"kong\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-tests\", namespace=\"kong\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9602,7 +9602,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-tests\", namespace=\"gravitee\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-tests\", namespace=\"gravitee\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9615,7 +9615,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-tests\", namespace=\"traefik\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-tests\", namespace=\"traefik\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9628,7 +9628,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"upstream-tests\", namespace=\"upstream\"}) by (node)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"upstream-tests\", namespace=\"upstream\"}) by (node)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{node}}",
@@ -9728,7 +9728,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"tyk-tests\",namespace=\"tyk\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"tyk-tests\",namespace=\"tyk\"}[5m])) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -9744,7 +9744,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"kong-tests\",namespace=\"kong\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"kong-tests\",namespace=\"kong\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9757,7 +9757,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"gravitee-tests\",namespace=\"gravitee\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"gravitee-tests\",namespace=\"gravitee\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9770,7 +9770,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"traefik-tests\",namespace=\"traefik\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"traefik-tests\",namespace=\"traefik\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9783,7 +9783,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"upstream-tests\",namespace=\"upstream\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"upstream-tests\",namespace=\"upstream\"}[5m])) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9882,7 +9882,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"tyk-tests\", namespace=\"tyk\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"tyk-tests\", namespace=\"tyk\"}) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -9898,7 +9898,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"kong-tests\", namespace=\"kong\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"kong-tests\", namespace=\"kong\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9911,7 +9911,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"gravitee-tests\", namespace=\"gravitee\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"gravitee-tests\", namespace=\"gravitee\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9924,7 +9924,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"traefik-tests\", namespace=\"traefik\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"traefik-tests\", namespace=\"traefik\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -9937,7 +9937,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_working_set_bytes{node=\"upstream-tests\", namespace=\"upstream\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"upstream-tests\", namespace=\"upstream\"}) by (pod)",
           "hide": false,
           "instant": false,
           "legendFormat": "{{pod}}",
@@ -10050,7 +10050,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_cpu_usage_seconds_total{node=\"dependencies\",namespace=\"dependencies\"}[5m])) by (pod)",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\", node=\"dependencies\",namespace=\"dependencies\"}[5m])) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -10152,7 +10152,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(container_memory_working_set_bytes{node=\"dependencies\", namespace=\"dependencies\"}) by (pod)",
+          "expr": "sum(container_memory_working_set_bytes{container!=\"\", node=\"dependencies\", namespace=\"dependencies\"}) by (pod)",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -12681,7 +12681,7 @@ resource "kubernetes_config_map" "grafana-dashboard" {
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "expr": "container_memory_working_set_bytes{namespace=\"tyk\", container=\"gateway-tyk-gateway\"}",
+          "expr": "container_memory_working_set_bytes{container!=\"\", namespace=\"tyk\", container=\"gateway-tyk-gateway\"}",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }

@@ -35,8 +35,8 @@ variable "tyk_go_gc" {
 
 variable "tyk_go_max_procs" {
   type        = number
-  default     = 8
-  description = "Limits the number of operating system threads that can execute user-level Go code simultaneously. Matching the value to threads * cpu limit allows for optimal performance."
+  default     = 0
+  description = "GOMAXPROCS of the Gateway: how many OS threads run Go code at once. 0 (the default) sets it to the Gateway CPU limit, rounded up, or leaves it unset when there is no limit. A value above the CPU limit makes the Gateway hit CFS throttling, which adds tens of milliseconds to the latency tail."
 }
 
 variable "tyk_profiler_enabled" {

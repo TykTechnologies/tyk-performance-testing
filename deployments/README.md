@@ -61,7 +61,7 @@
 | <a name="input_tyk_service_type"></a> [tyk\_service\_type](#input\_tyk\_service\_type)| Tyk Gateway service type.| `string`| `"ClusterIP"`| no |
 | <a name="input_tyk_enabled"></a> [tyk\_enabled](#input\_tyk\_enabled) | Enable Tyk services. | `bool`| `true` | no |
 | <a name="input_tyk_go_gc"></a> [tyk\_go\_gc](#input\_tyk\_go\_gc) | Target percentage for garbage collection execution in Go.| `number`| `1600` | no |
-| <a name="input_tyk_go_max_procs"></a> [tyk\_go\_max\_procs](#input\_tyk\_go\_max\_procs)| Limits the number of operating system threads that can execute user-level Go code simultaneously. Matching the value to threads * cpu limit allows for optimal performance.| `number`| `8`| no |
+| <a name="input_tyk_go_max_procs"></a> [tyk\_go\_max\_procs](#input\_tyk\_go\_max\_procs)| GOMAXPROCS of the Gateway: how many OS threads run Go code at once. 0 (the default) sets it to the Gateway CPU limit, rounded up, or leaves it unset when there is no limit. A value above the CPU limit makes the Gateway hit CFS throttling, which adds tens of milliseconds to the latency tail.| `number`| `0`| no |
 | <a name="input_tyk_profiler_enabled"></a> [tyk\_profiler\_enabled](#input\_tyk\_profiler\_enabled)| Enables profiling on the Tyk Gateway.| `bool`| `false`| no |
 | <a name="input_tyk_license"></a> [tyk\_license](#input\_tyk\_license) | Tyk self-managed license.| `string`| n/a| yes |
 | <a name="input_tyk_version"></a> [tyk\_version](#input\_tyk\_version) | Tyk Gateway version. | `string`| `"v5.7"` | no |
