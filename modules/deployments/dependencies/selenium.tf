@@ -209,6 +209,19 @@ resource "kubernetes_config_map" "snapshot-script-configmap" {
               WebDriverWait(driver, 10).until(expected_conditions.presence_of_element_located((by, identifier)))
           return driver.find_element(by, identifier)
 
+      def safe_click(by, identifier, attempts=5):
+          # Wait until the element can be clicked, and retry if an animation
+          # or overlay still gets in the way of the click.
+          for attempt in range(attempts):
+              try:
+                  WebDriverWait(driver, 30).until(expected_conditions.element_to_be_clickable((by, identifier))).click()
+                  return
+              except Exception as e:
+                  if attempt == attempts - 1:
+                      raise
+                  logging.info(f"Click on {identifier} failed ({type(e).__name__}), retrying...")
+                  time.sleep(2)
+
       TEST_DURATION = os.environ.get('TEST_DURATION')
 
       options = webdriver.FirefoxOptions()
@@ -229,23 +242,15 @@ resource "kubernetes_config_map" "snapshot-script-configmap" {
       login_form.submit()
       logging.info("Logged in successfully.")
 
-      # Click menu button
-      safe_get_element(By.ID, "mega-menu-toggle").click()
+      # Wait for the login to finish before leaving the login page
+      WebDriverWait(driver, 60).until(lambda d: "/login" not in d.current_url)
 
-      # Click on dashboards
-      safe_get_element(By.XPATH, '//a[@href="/dashboards"]').click()
-      logging.info("Navigated to /dashboards.")
-
-      # Select k6 dashboard
-      safe_get_element(By.XPATH, "//*[text()='k6 Test Results']").click()
+      # Open the k6 dashboard directly, with the test's time range in the URL.
+      # Clicking through the side menu failed intermittently with
+      # ElementNotInteractableException while the menu was still opening.
+      driver.get(f"http://${helm_release.grafana.name}/d/k6-test-results?from=now-{TEST_DURATION}m&to=now")
+      safe_get_element(By.CLASS_NAME, "scrollbar-view")
       logging.info("Navigated to k6 Test Results Dashboard.")
-
-      # Adjust timeframe
-      safe_get_element(By.XPATH, "//button[contains(., 'Last 30 minutes')]").click()
-      from_timeframe = safe_get_element(By.XPATH, "//input[@value='now-30m']")
-      from_timeframe.clear()
-      from_timeframe.send_keys(f'now-{TEST_DURATION}m')
-      safe_get_element(By.XPATH, "//button[contains(., 'Apply time range')]").click()
 
       # Scroll to the bottom to load entire dashboard
       scroll_body = safe_get_element(By.CLASS_NAME, "scrollbar-view")
@@ -260,15 +265,15 @@ resource "kubernetes_config_map" "snapshot-script-configmap" {
           scroll_top += 10
 
       # Click on Share button
-      safe_get_element(By.XPATH, "//button[contains(., 'Share')]").click()
+      safe_click(By.XPATH, "//button[contains(., 'Share')]")
       logging.info("Clicked Share.")
 
       # Click on Snapshot
-      safe_get_element(By.XPATH, "//button[contains(., 'Snapshot')]").click()
+      safe_click(By.XPATH, "//button[contains(., 'Snapshot')]")
       logging.info("Selected Snapshot.")
 
       # Publish on Snapshot
-      safe_get_element(By.XPATH, "//button[contains(., 'Publish to snapshots.raintank.io')]").click()
+      safe_click(By.XPATH, "//button[contains(., 'Publish to snapshots.raintank.io')]")
       logging.info("Generating raintank URL...")
 
       # Wait for the URL to be generated (it takes a few seconds)
